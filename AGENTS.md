@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Quote requests are validated by the shared zod schema in `src/lib/quote.schema.ts` and inserted server-side via a `createServerFn` using the admin client; the `quote_requests` table has RLS on with no public policies so visitors can never read submissions.
+- Site chrome (header, footer, fixed tech background, chat widget) lives in `src/routes/__root.tsx`; each page is its own route file (`/`, `/solucoes`, `/orcamento`) for per-page SEO.
+- The floating chat is a scripted simulation in the browser (no backend); keep it that way unless a real chat provider is requested.
