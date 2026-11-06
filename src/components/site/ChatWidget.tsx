@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
-import logoSphere from "@/assets/sulver-hex-sphere.png";
+import logoIcon from "@/assets/sulver-logo-icon.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type Msg = { id: number; from: "agent" | "user"; text: string; time: string };
@@ -84,7 +84,7 @@ export function ChatWidget() {
         >
           <div className="flex items-center gap-3 bg-chat px-4 py-3 text-chat-foreground">
             <div className="relative">
-              <img src={logoSphere} alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-background/30 p-1" />
+              <img src={logoIcon.url} alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-background/60 p-1.5 object-contain" />
               <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-chat bg-accent" />
             </div>
             <div className="flex-1 leading-tight">
