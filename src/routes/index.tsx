@@ -26,8 +26,8 @@ export const Route = createFileRoute("/")({
 });
 
 const stats = [
-  { value: "+120", label: "negócios digitalizados" },
-  { value: "7 dias", label: "para o app no ar" },
+  { value: "100%", label: "feito para celular" },
+  { value: "0", label: "downloads necessários" },
   { value: "24h", label: "pedidos e agendamentos" },
 ];
 
