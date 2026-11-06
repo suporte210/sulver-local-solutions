@@ -70,8 +70,7 @@ export function QuoteForm() {
           Recebemos seu pedido, {values.name.split(" ")[0]}! 🎉
         </h3>
         <p className="mt-3 max-w-md text-muted-foreground">
-          Obrigado pelo interesse. Nossa equipe vai analisar o seu negócio e entrar em contato pelo
-          telefone ou e-mail informado.
+          Obrigado pelo interesse! Logo entraremos em contato pelo telefone ou e-mail informado.
         </p>
         <Button
           variant="glass"
