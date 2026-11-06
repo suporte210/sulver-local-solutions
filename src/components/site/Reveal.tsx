@@ -18,7 +18,7 @@ export function Reveal({ children, className, delay = 0, as = "div" }: RevealPro
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            el.dataset.visible = "true";
+            el.setAttribute("data-visible", "true");
             observer.unobserve(el);
           }
         });

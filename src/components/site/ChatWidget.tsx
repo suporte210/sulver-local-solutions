@@ -50,6 +50,7 @@ export function ChatWidget() {
       }, 900);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [open, msgs.length]);
 
   useEffect(() => {
