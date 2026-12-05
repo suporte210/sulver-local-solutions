@@ -2,10 +2,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import logoIcon from "@/assets/sulver-logo-icon.png.asset.json";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type Msg = { id: number; from: "agent" | "user"; text: string; time: string };
 
-const quickReplies = ["Quero um cardápio digital", "Agendamento para salão", "Sistema para oficina", "Quanto custa?"];
+const quickReplies = [
+  "Quero um cardápio digital",
+  "Agendamento para salão",
+  "Sistema para oficina",
+  "Quanto custa?",
+];
 
 function now() {
   return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -63,10 +69,16 @@ export function ChatWidget() {
     setMsgs((m) => [...m, { id: idRef.current++, from: "user", text: clean, time: now() }]);
     setInput("");
     setTyping(true);
-    setTimeout(() => {
-      setTyping(false);
-      setMsgs((m) => [...m, { id: idRef.current++, from: "agent", text: replyFor(clean), time: now() }]);
-    }, 1200 + Math.random() * 800);
+    setTimeout(
+      () => {
+        setTyping(false);
+        setMsgs((m) => [
+          ...m,
+          { id: idRef.current++, from: "agent", text: replyFor(clean), time: now() },
+        ]);
+      },
+      1200 + Math.random() * 800,
+    );
   }
 
   function onSubmit(e: FormEvent) {
@@ -84,29 +96,40 @@ export function ChatWidget() {
         >
           <div className="flex items-center gap-3 bg-chat px-4 py-3 text-chat-foreground">
             <div className="relative">
-              <img src={logoIcon.url} alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-background/60 p-1.5 object-contain" />
+              <img
+                src={logoIcon.url}
+                alt=""
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full bg-background/60 p-1.5 object-contain"
+              />
               <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-chat bg-accent" />
             </div>
             <div className="flex-1 leading-tight">
               <p className="font-display font-semibold">Sulver Design</p>
               <p className="text-xs opacity-90">{typing ? "digitando..." : "Online agora"}</p>
             </div>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fechar chat"
               className="rounded-full p-1.5 transition-colors hover:bg-background/20"
             >
               <X className="h-5 w-5" />
-            </button>
+            </Button>
           </div>
 
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-background/60 p-4">
             <p className="mx-auto w-fit rounded-full bg-muted px-3 py-1 text-[11px] text-muted-foreground">
-              Atendimento ao vivo
+              Assistente virtual
             </p>
             {msgs.map((m) => (
-              <div key={m.id} className={cn("flex", m.from === "user" ? "justify-end" : "justify-start")}>
+              <div
+                key={m.id}
+                className={cn("flex", m.from === "user" ? "justify-end" : "justify-start")}
+              >
                 <div
                   className={cn(
                     "max-w-[80%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-sm animate-in fade-in slide-in-from-bottom-1",
@@ -116,7 +139,9 @@ export function ChatWidget() {
                   )}
                 >
                   {m.text}
-                  <span className="ml-2 align-bottom text-[10px] text-muted-foreground">{m.time}</span>
+                  <span className="ml-2 align-bottom text-[10px] text-muted-foreground">
+                    {m.time}
+                  </span>
                 </div>
               </div>
             ))}
@@ -138,19 +163,23 @@ export function ChatWidget() {
           {msgs.length <= 1 && !typing && (
             <div className="flex gap-2 overflow-x-auto border-t border-border bg-background/60 px-3 py-2">
               {quickReplies.map((q) => (
-                <button
+                <Button
+                  variant="outline"
                   key={q}
                   type="button"
                   onClick={() => send(q)}
                   className="shrink-0 rounded-full border border-chat/50 px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-chat/20"
                 >
                   {q}
-                </button>
+                </Button>
               ))}
             </div>
           )}
 
-          <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-border bg-popover p-3">
+          <form
+            onSubmit={onSubmit}
+            className="flex items-center gap-2 border-t border-border bg-popover p-3"
+          >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -159,32 +188,31 @@ export function ChatWidget() {
               aria-label="Mensagem"
               className="h-11 flex-1 rounded-full border border-input bg-muted px-4 text-sm outline-none placeholder:text-muted-foreground focus:border-chat"
             />
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               type="submit"
               aria-label="Enviar mensagem"
               disabled={!input.trim()}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-chat text-chat-foreground transition-transform hover:scale-105 disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
-            </button>
+            </Button>
           </form>
         </div>
       )}
 
-      <button
+      <Button
+        variant="ghost"
+        size="icon"
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Fechar chat" : "Abrir chat de atendimento"}
-        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-chat text-chat-foreground shadow-card transition-transform hover:scale-105"
+        title={open ? "Fechar assistente" : "Assistente virtual"}
+        className="relative flex h-11 w-11 items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-card transition-transform hover:scale-105 hover:bg-secondary hover:text-foreground"
       >
-        {!open && <span className="absolute inset-0 rounded-full bg-chat animate-pulse-ring" />}
-        {open ? <X className="relative h-7 w-7" /> : <MessageCircle className="relative h-7 w-7" />}
-        {!open && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[11px] font-bold text-destructive-foreground">
-            1
-          </span>
-        )}
-      </button>
+        {open ? <X className="relative h-5 w-5" /> : <MessageCircle className="relative h-5 w-5" />}
+      </Button>
     </div>
   );
 }

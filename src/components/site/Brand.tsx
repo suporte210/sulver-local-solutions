@@ -5,7 +5,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       <img src={logoIcon.url} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
-      <span className="font-display text-lg font-bold tracking-tight">
+      <span className="font-display text-base font-bold sm:text-lg">
         SULVER <span className="text-gradient">DESIGN</span>
       </span>
     </span>

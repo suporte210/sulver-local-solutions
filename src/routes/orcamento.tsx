@@ -13,6 +13,8 @@ export const Route = createFileRoute("/orcamento")({
           "Peça um orçamento gratuito para o aplicativo do seu negócio: delivery, salão, oficina ou borracharia.",
       },
       { property: "og:title", content: "Solicitar Orçamento — Sulver Design" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Orçamento sem compromisso para o app do seu negócio local.",
@@ -24,7 +26,11 @@ export const Route = createFileRoute("/orcamento")({
 
 const perks = [
   { icon: Clock, title: "Rápido", text: "Leva menos de 1 minuto para preencher." },
-  { icon: MessageSquare, title: "Atendimento humano", text: "Falamos com você pelo canal que preferir." },
+  {
+    icon: MessageSquare,
+    title: "Atendimento humano",
+    text: "Falamos com você pelo canal que preferir.",
+  },
   { icon: ShieldCheck, title: "Sem compromisso", text: "Você só fecha se fizer sentido." },
 ];
 

@@ -23,11 +23,11 @@ export function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4">
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5">
       <nav
         className={cn(
-          "mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6",
-          scrolled ? "glass shadow-card" : "border border-transparent",
+          "glass mx-auto flex max-w-6xl items-center justify-between rounded-lg px-3 py-3 transition-all duration-300 sm:px-5",
+          scrolled ? "shadow-card border-primary-glow/25" : "border-border",
         )}
       >
         <Link to="/" onClick={() => setOpen(false)} aria-label="Sulver Design — início">
@@ -40,7 +40,7 @@ export function Header() {
               <Link
                 to={l.to}
                 activeOptions={{ exact: true }}
-                className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-glass data-[status=active]:text-foreground"
+                className="rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-accent"
               >
                 {l.label}
               </Link>
@@ -49,24 +49,26 @@ export function Header() {
         </ul>
 
         <div className="hidden md:block">
-          <Button asChild variant="hero" size="sm" className="h-10 px-5">
+          <Button asChild variant="hero" size="sm" className="h-10 rounded-md px-5">
             <Link to="/orcamento">Solicitar Orçamento</Link>
           </Button>
         </div>
 
-        <button
+        <Button
           type="button"
-          className="glass flex h-10 w-10 items-center justify-center rounded-full md:hidden"
+          variant="ghost"
+          size="icon"
+          className="h-10 w-10 text-foreground md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        </Button>
       </nav>
 
       {open && (
-        <div className="glass mx-auto mt-2 max-w-6xl rounded-3xl p-3 shadow-card animate-in fade-in slide-in-from-top-2 md:hidden">
+        <div className="mx-auto mt-2 max-w-6xl rounded-lg border border-border bg-popover p-3 shadow-card animate-in fade-in slide-in-from-top-2 md:hidden">
           <ul className="flex flex-col">
             {links.map((l) => (
               <li key={l.to}>

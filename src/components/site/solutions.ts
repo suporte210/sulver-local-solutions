@@ -10,37 +10,53 @@ export type Solution = {
   image: string;
   features: string[];
   audience: string;
+  segment: "alimentacao" | "beleza" | "automotivo";
 };
 
 export const solutions: Solution[] = [
   {
     slug: "cardapio-digital",
+    segment: "alimentacao",
     title: "Cardápio Digital & Delivery",
     tag: "Restaurantes · Lanchonetes · Pizzarias",
     description:
-      "Seu cardápio com fotos, carrinho e pedido direto no WhatsApp ou no painel — sem taxa por pedido.",
+      "Chega de perder pedidos em conversas. Seu cliente escolhe, monta o carrinho e pede direto de você.",
     image: cardapio,
-    features: ["QR Code na mesa", "Pedidos por WhatsApp", "Gestão de estoque e preços"],
+    features: [
+      "Pedidos direto no WhatsApp",
+      "Painel administrativo completo",
+      "Link personalizado com sua marca",
+    ],
     audience: "Delivery, bares, hamburguerias e açaíterias",
   },
   {
     slug: "agendamento-saloes",
+    segment: "beleza",
     title: "Agendamento para Salões",
     tag: "Salões · Barbearias · Estética",
     description:
-      "Clientes escolhem horário e profissional sozinhos. Lembretes automáticos reduzem faltas.",
+      "Menos mensagens, mais horários preenchidos. Seu cliente agenda sozinho e você organiza a rotina.",
     image: agendamento,
-    features: ["Agenda online 24h", "Lembretes automáticos", "Controle por profissional"],
+    features: [
+      "Agendamento online 24h",
+      "Controle por profissional",
+      "Link personalizado com sua marca",
+    ],
     audience: "Cabeleireiros, barbearias, manicures e clínicas de estética",
   },
   {
     slug: "ordens-de-servico",
-    title: "Ordens de Serviço para Oficinas",
+    segment: "automotivo",
+    title: "Ordens de Serviço",
     tag: "Oficinas · Borracharias · Auto Center",
     description:
-      "Abra, acompanhe e feche ordens de serviço pelo celular, com histórico de cada veículo.",
+      "Troque o papel por controle. Organize sua oficina ou borracharia e acompanhe cada serviço pelo celular.",
     image: oficina,
-    features: ["OS com fotos e checklist", "Orçamento enviado ao cliente", "Histórico por placa"],
+    features: [
+      "OS com fotos e checklist",
+      "Painel administrativo completo",
+      "Histórico por veículo",
+    ],
     audience: "Oficinas mecânicas, borracharias, lava-rápidos e auto centers",
   },
 ];

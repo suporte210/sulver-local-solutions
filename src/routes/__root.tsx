@@ -16,6 +16,7 @@ import techBg from "@/assets/tech-bg.jpg";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ChatWidget } from "@/components/site/ChatWidget";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
 function NotFoundComponent() {
   return (
@@ -138,7 +139,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Fixed tech background */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <img src={techBg} alt="" className="h-full w-full object-cover opacity-60" />
+        <img src={techBg} alt="" className="h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/75 to-background" />
       </div>
       <Header />
@@ -148,6 +149,7 @@ function RootComponent() {
       </main>
       <Footer />
       <ChatWidget />
+      <WhatsAppButton />
     </QueryClientProvider>
   );
 }

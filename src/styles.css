@@ -64,8 +64,8 @@
 }
 
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.13 0.03 262);
+  --radius: 0.5rem;
+  --background: oklch(0.152 0.032 265.3);
   --foreground: oklch(0.97 0.01 250);
   --card: oklch(0.18 0.035 262 / 0.7);
   --card-foreground: oklch(0.97 0.01 250);
@@ -78,7 +78,7 @@
   --secondary-foreground: oklch(0.97 0.01 250);
   --muted: oklch(0.22 0.035 262);
   --muted-foreground: oklch(0.72 0.03 255);
-  --accent: oklch(0.89 0.21 128);
+  --accent: oklch(0.841 0.238 128.85);
   --accent-foreground: oklch(0.18 0.04 140);
   --destructive: oklch(0.65 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
@@ -94,11 +94,20 @@
   --chat-bubble-in: oklch(0.24 0.04 262);
   --chat-bubble-out: oklch(0.42 0.12 160);
 
-  --gradient-primary: linear-gradient(120deg, var(--primary) 0%, var(--primary-glow) 55%, var(--accent) 100%);
+  --gradient-primary: linear-gradient(
+    120deg,
+    var(--primary) 0%,
+    var(--primary-glow) 55%,
+    var(--accent) 100%
+  );
   --gradient-text: linear-gradient(100deg, var(--primary-glow) 0%, var(--accent) 100%);
   --gradient-card: linear-gradient(160deg, oklch(1 0 0 / 8%) 0%, oklch(1 0 0 / 2%) 100%);
   --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 60%, transparent);
   --shadow-accent: 0 10px 40px -10px color-mix(in oklab, var(--accent) 55%, transparent);
+  --shadow-badge:
+    inset 0 0 18px color-mix(in oklab, var(--primary) 10%, transparent),
+    0 0 22px -8px color-mix(in oklab, var(--primary-glow) 25%, transparent);
+  --text-glow: 0 0 35px color-mix(in oklab, var(--accent) 25%, transparent);
   --shadow-card: 0 30px 60px -30px oklch(0 0 0 / 70%);
 
   --chart-1: oklch(0.646 0.222 41.116);
@@ -137,8 +146,24 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
+}
+
+@utility text-neon {
+  text-shadow: var(--text-glow);
+}
+
+@utility hero-badge {
+  box-shadow: var(--shadow-badge);
+}
+
+@utility section-label {
+  color: var(--primary-glow);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 @utility glass {
@@ -151,7 +176,9 @@
   background: linear-gradient(160deg, oklch(1 0 0 / 12%), oklch(1 0 0 / 3%));
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(24px) saturate(160%);
-  box-shadow: var(--shadow-glow), inset 0 1px 0 oklch(1 0 0 / 18%);
+  box-shadow:
+    var(--shadow-glow),
+    inset 0 1px 0 oklch(1 0 0 / 18%);
 }
 
 @utility text-gradient {

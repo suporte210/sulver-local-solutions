@@ -15,6 +15,8 @@ export const Route = createFileRoute("/solucoes")({
           "Conheça nossos apps: Cardápio Digital, Agendamento para Salões e Ordens de Serviço para Oficinas e Borracharias.",
       },
       { property: "og:title", content: "Soluções e Aplicativos — Sulver Design" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Apps prontos e personalizáveis para delivery, salões, oficinas e borracharias.",
