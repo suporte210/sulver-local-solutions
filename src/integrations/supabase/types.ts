@@ -24,6 +24,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           business_type?: string | null
           created_at?: string
